@@ -21,7 +21,7 @@ const uint8_t BUZZ_GAS  = 255;
 DFRobotDFPlayerMini myDFPlayer;
 bool audioOK = false;
 
-const uint8_t SND_GO    = 1;
+const uint8_t SND_GO    = 9;
 const uint8_t SND_GAS   = 2;
 const uint8_t SND_BRAKE = 3;
 const uint8_t SND_LEFT  = 4;
@@ -180,13 +180,18 @@ void setup() {
   delay(100);
 
   Serial1.begin(9600);
-  delay(1000);
+  delay(2500);
+  myDFPlayer.setTimeOut(1000);
+
   if (myDFPlayer.begin(Serial1)) {
     audioOK = true;
-    myDFPlayer.setTimeOut(500);
-    myDFPlayer.volume(20);
+    
+    myDFPlayer.volume(30);
     myDFPlayer.EQ(DFPLAYER_EQ_NORMAL);
     myDFPlayer.outputDevice(DFPLAYER_DEVICE_SD);
+    delay(200);
+  } else {
+    audioOK = false;
   }
 
   pinMode(clutch_pedal, INPUT);
